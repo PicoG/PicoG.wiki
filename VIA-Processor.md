@@ -10,3 +10,7 @@ The VIA Processor of picoG does a variety of things, in order to prepare it for 
 *   \[Not Yet\] Removes dead code branches (e.g. automatic error handling that kills applications if an unhandled error occurs)
 
 Note: When deploying to a target, picoG saves the processed VIA file into a folder named "pico" that lives next to the \*.via.txt file of the Web VI's build output folder.
+
+Currently, the VIA Processor is a VI here: [PicoG-Processor/minivia.vi](https://github.com/PicoG/PicoG/blob/main/PicoG-Processor/minivia.vi)
+
+![](https://user-images.githubusercontent.com/381432/128749540-19cca0a7-ef34-43c8-b84d-02ad878e8add.png)
