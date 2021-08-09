@@ -1,4 +1,4 @@
-The VIA Processor of picoG does a variety of things, in order to prepare it for running on a target
+The VIA Processor of picoG does a variety of things, in order to prepare it for running on a target. This is both for functional purposes (like replacing VI stubs with calls to GPIO and other target-specific instructions), and also to reduce the memory required to run the VIA on the target (such as reducing variable name lengths and removing duplicate constants).
 
 *   Replaces target function stub VIs (e.g. GPIO, STDIO, System, etc.) with VIA instructions
 *   Removes comments
