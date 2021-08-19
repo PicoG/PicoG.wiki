@@ -19,7 +19,7 @@ cmake ..
 make
 ```
 
-If the build is successful, there the firmware UF2 file will be created here:
+If the build is successful, the PicoVireo firmware UF2 file will be created here:
 
 ```shell
 platform/rp2040/build/vireo.uf2
