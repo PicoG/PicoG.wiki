@@ -2,7 +2,7 @@ First, be sure you have the right ARM compiler installed on your machine, the [p
 
 From inside the PicoVireo project root folder, execute the following commands:
 
-```shell
+```shellsession
 # delete any existing build output
 rm -rf platform/rp2040/build
 
