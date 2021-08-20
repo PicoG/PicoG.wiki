@@ -59,7 +59,7 @@ These are some thoughts (from Jim) about the 0.1 user interface:
 
 ### Application List View
 
-*   The user can add a new application to the list
+*   The user can add a new application to the list (and remove them)
     *   Note that this list should persist when PicoG is exited and restarted -- it doesn't as of Aug 20, 2021.
 *   Each application in the list can optionally have
     *   a target device type - for building the PicoG intermediate files (processing the VIA) every time the G Web application is rebuilt
