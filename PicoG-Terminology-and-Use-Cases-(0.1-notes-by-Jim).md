@@ -6,6 +6,30 @@ These are some thoughts (from Jim) about the 0.1 user interface:
 *   A G Web Application is defined in a .gcomp file that specifies one or more gwebvi's and gvi's to include in the Application (one or more gwebvi's can be top-level).
 *   Users **Build**, **Run**, and **Debug** their G Web Application from the gcomp's Window/Tab and its Document pane.
 
+## PicoG only Works with a Subset of G Web (what's different and notable)
+
+PicoG is different from G Web's normal workflow of creating VIs that run in a browser (Front Panels that render as HTML and code that runs in JavaScript, in the browser).  Here are a list of key differences and considerations:
+
+PicoG Has
+
+*   **No Front Panel User Interface**
+    *   PicoG applications will not have any Front Panel user interface
+    *   Instead, you will use the serial ports, digital and analog I/O,  LED, SPI/I2C, and peripherals to interact with users and the outside world
+*   **Limited Memory for your Application**
+    *   There is only 256K of RAM on the RPi Pico, which means that you'll be creating smaller applications that you might on larger targets and systems.
+*   Library of PicoG VIs - GPIO, STDIO, and System APIs
+    *   GPIO - General Purpose I/O (GPIO) which are basically flexible digital I/O lines. The LED is typically a specific GPIO address.
+    *   STDIO - lets you read and write on the serial port
+    *   SYSTEM
+        *   lets you read how much memory is used/available
+        *   read the board unique hardware id
+        *   and more...
+*   **No Networking or Internet Connectivity** -- the RPi Pico does not have a network interface. However, you could [interface with an external WiFi board over the serial port](https://learn.adafruit.com/quickstart-rp2040-pico-with-wifi-and-circuitpython). There are [lots of great examples online](https://www.google.com/search?q=rpi+pico+wifi) that describe ways of doing this.
+*   **Floating Point Support (yet)** \-- we're working on it, but left it out to save RAM for your programs.
+*   **No JavaScript Language Interface (JSLI)** **node support**
+    *   This feature of GWeb allows you to add JavaScript code into a node on the block diagram - it's not supported in PicoG
+    *   PicoG doesn't run inside of a JavaScript engine -- it's firmware written in C++ and compiled for the RPI Pico.
+
 ## PicoG Terminology
 
 *   **Deploy** - PicoG allows you to **"deploy"** a G Web Application to an **RPi Pico** (RP2040 microcontroller) board.
