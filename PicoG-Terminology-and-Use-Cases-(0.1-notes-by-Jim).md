@@ -52,8 +52,10 @@ These are some thoughts (from Jim) about the 0.1 user interface:
 
 ### Collapsed and Expanded View
 
-*   In collapsed view PicoG allows the user to see the application most recently built in GWeb and/or deployed by PicoG.
+*   In collapsed view PicoG allows the user to see the one application most recently built in GWeb and/or deployed by PicoG
+    *   It's basically the expanded view, collapsed into a single row.
 *   In expanded view PicoG allows the user to see all the applications being watched by PicoG.
+    *   It allows removing applications from the list, changing their settings, and performing device actions (deploy application, abort application, open serial terminal, etc.)
 
 ### Application List View
 
