@@ -1,12 +1,12 @@
 These are some thoughts (from Jim) about the 0.1 user interface:
 
-**G Web Development Software** (or "G Web") Terminology and User Experience
+## **G Web Development Software** (or "G Web") Terminology and User Experience
 
 *   **G Web** uses the term "A**pplication**" (subtype "Web Application") for the collection of VIs that get built into a webpage (html + javascript + VIA)
 *   A G Web Application is defined in a .gcomp file that specifies one or more gwebvi's and gvi's to include in the Application (one or more gwebvi's can be top-level).
 *   Users **Build**, **Run**, and **Debug** their G Web Application from the gcomp's Window/Tab and its Document pane.
 
-PicoG Terminology
+## PicoG Terminology
 
 *   **Deploy** - PicoG allows you to **"deploy"** a G Web Application to an **RPi Pico** (RP2040 microcontroller) board.
 *   **Device** (or **Target**) - the location to which PicoG will deploy the application.
@@ -17,7 +17,7 @@ PicoG Terminology
 *   **Errors**
     *   **Out of Memory** - The Application can't be too large in size (memory usage) for the target device.
 
-PicoG Use Cases
+## PicoG Use Cases
 
 *   Multiple Devices and Applications
     *   Generally a user will have one or more Applications they are working on and may have one or more Devices to which they are Deploying.
@@ -37,35 +37,41 @@ PicoG Use Cases
     *   Download Firmware - The user will need to download PicoG firmware (picog.uf2) to the target device, in order to deploy applications to it.
     *   Check Firmware Version - The user will need to know what version of PicoG firmware is installed on the device.
 
-PicoG User Experience
+## PicoG User Experience
+
+### Overview
 
 *   The PicoG User Interface runs minimally (e.g. as a toolbar floating at the top of the screen)
     *   It's minimally visible to enable a user to easily deploy/monitor applications to/on a PicoG compatible target device.
-    *   It is basically a table showing:
-        *   Application Name (G Web Application Name)
-        *   Build Date/Time
-            *   This will be both the GWeb and PicoG target build date (since we will auto-build for the target behind the scenes)
-            *   If build timestamp is less than 12 hours ago, only show the time and not the whole date.
-            
-        *   New Build (has it not yet been deployed?) -- can be a flag that states whether it's ever been deployed (to the best of PicoG's knowledge) or stored behind the scenes as Deployed Date.
-        
-    *   Collapsed and Expanded View
-        *   In collapsed view PicoG allows the user to see the application most recently built in GWeb and/or deployed by PicoG.
-        *   In expanded view PicoG allows the user to see all the applications being watched by PicoG.
-*   Application List View
-    *   The user can add a new application to the list
-        *   Note that this list should persist when PicoG is exited and restarted -- it doesn't as of Aug 20, 2021.
-    *   Each application in the list can optionally have
-        *   a target device type - for building the PicoG intermediate files (processing the VIA) every time the G Web application is rebuilt
-        *   a target device location - for deploying the application
-        *   auto-deploy checkbox - a setting that causes the software to auto-deploy to the target device (if defined -- this option is disabled if the location is not specified)
-            *   Note: We need to avoid case where two different applications try to auto-deploy to the same hardware
-    *   An application can be added to the Application List list more than once, to allow the same application to be deployed to more than one target at a time.
-*   Device List View (later?)
-    *   Not sure if we want to have this right now, but it might be nice in the future to have a Device list
-    *   Device Attributes
-        *   Device Type
-        *   Board Unique Hardware ID
-        *   PicoG Firmware Version
-        *   Startup Application Information (Application Checksum, Build Date, Application Name, etc.)
-    *   View/Install/Upgrade PicoG Firmware for compatible devices
+*   It is basically a table showing:
+    *   Application Name (G Web Application Name)
+    *   Build Date/Time
+        *   This will be both the GWeb and PicoG target build date (since we will auto-build for the target behind the scenes)
+        *   If build timestamp is less than 12 hours ago, only show the time and not the whole date.
+        *   New Build (tells user it has yet been deployed) -- can be a flag that states whether it's ever been deployed (to the best of PicoG's knowledge) or stored behind the scenes as Deployed Date.
+
+### Collapsed and Expanded View
+
+*   In collapsed view PicoG allows the user to see the application most recently built in GWeb and/or deployed by PicoG.
+*   In expanded view PicoG allows the user to see all the applications being watched by PicoG.
+
+### Application List View
+
+*   The user can add a new application to the list
+    *   Note that this list should persist when PicoG is exited and restarted -- it doesn't as of Aug 20, 2021.
+*   Each application in the list can optionally have
+    *   a target device type - for building the PicoG intermediate files (processing the VIA) every time the G Web application is rebuilt
+    *   a target device location - for deploying the application
+    *   auto-deploy checkbox - a setting that causes the software to auto-deploy to the target device (if defined -- this option is disabled if the location is not specified)
+        *   Note: We need to avoid case where two different applications try to auto-deploy to the same hardware
+*   An application can be added to the Application List list more than once, to allow the same application to be deployed to more than one target at a time.
+
+### Device List View (later?)
+
+*   Not sure if we want to have this right now, but it might be nice in the future to have a Device list
+*   Device Attributes
+    *   Device Type
+    *   Board Unique Hardware ID
+    *   PicoG Firmware Version
+    *   Startup Application Information (Application Checksum, Build Date, Application Name, etc.)
+*   View/Install/Upgrade PicoG Firmware for compatible devices
