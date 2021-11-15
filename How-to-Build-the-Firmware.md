@@ -17,7 +17,7 @@ mkdir platform/rp2040/build
 cd platform/rp2040/build
 
 # execute cmake to create the required makefiles
-cmake ..
+cmake -G "MinGW Makefiles" ..
 
 # execute make to start the build
 make
