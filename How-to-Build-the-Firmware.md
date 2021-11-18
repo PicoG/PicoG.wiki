@@ -27,5 +27,5 @@ make
 If the build is successful, the PicoVireo firmware UF2 file will be created here:
 
 ```shellsession
-platform/rp2040/build/vireo.uf2
+platform/rp2040/build/picoG_rp2040_pico_#.#.#.uf2
 ```
